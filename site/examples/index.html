@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Examples & Demo Bots — Rubixo v1.0</title>
+  <meta name="description" content="Six runnable production demo bots for Rubixo v1.0: Group Manager, FSM Shop, Support Ask/Poll, Resumable Downloader, Rubika Userbot & Scheduler, and Webhook.">
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/icon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
+  <meta property="og:image" content="../assets/icon-512.png">
+  <link rel="preload" href="../fonts/Geist-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="../fonts/Geist-SemiBold.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="../fonts/Geist-Bold.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="../fonts/GeistMono-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="../css/fonts.css">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+</head>
+<body>
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <div class="nav-wrap">
+    <header class="nav-pill">
+      <a class="brand" href="../">
+        <img src="../assets/icon-128.png" alt="Rubixo icon">
+        <span>Rubixo.js</span>
+        <span class="brand-tag">v1.0</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../">Overview</a>
+        <a href="../docs/">Docs</a>
+        <a href="../examples/" class="active">Examples</a>
+        <a href="../modules/">Modules</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-secondary sm" href="https://github.com/TernuxPJ/Rubixo.js" target="_blank" rel="noopener"><img class="ic-img" src="../assets/icons/github.svg" alt="" aria-hidden="true"><span>GitHub</span></a>
+        <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
+          <img class="ic-img" src="../assets/icons/menu.svg" alt="" aria-hidden="true">
+        </button>
+      </div>
+    </header>
+    <nav class="mobile-drawer" aria-label="Mobile">
+      <a href="../">Overview</a>
+      <a href="../docs/">Docs</a>
+      <a href="../examples/" class="active">Examples</a>
+      <a href="../modules/">Modules</a>
+    </nav>
+  </div>
+
+  <main>
+
+  <section class="page-head">
+    <div class="container">
+      <div class="section-kicker">Demo Bots &amp; Cookbook</div>
+      <h1>7 Production Demo Bots</h1>
+      <p>Every snippet below mirrors the full runnable bots inside the repository's <code>demobot/</code> directory.</p>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="toolbar">
+      <div class="pill-group" role="tablist">
+        <button type="button" class="pill-btn active" data-cat="all">All (7)</button>
+        <button type="button" class="pill-btn" data-cat="bot">Bot API</button>
+        <button type="button" class="pill-btn" data-cat="fsm">FSM &amp; Keypads</button>
+        <button type="button" class="pill-btn" data-cat="rubino">Userbot &amp; Rubino</button>
+        <button type="button" class="pill-btn" data-cat="ops">Webhook &amp; Ops</button>
+      </div>
+      <input id="filter-search" class="search-input" type="search" placeholder="Search demo bots (e.g. fsm, rubino, scheduler, webhook)...">
+    </div>
+
+    <div class="examples-grid">
+      <article class="ex-card reveal" data-cat="bot" data-searchable="group manager anti link router ban pin rules">
+        <div class="ex-head">
+          <span class="lang-pill">demobot/01</span>
+          <h3>Group Manager &amp; Anti-Link</h3>
+          <p>Nested <code>Router</code>, global <code>on_error</code>, anti-link guard, <code>/ban</code> &amp; <code>/pin</code>.</p>
+        </div>
+        <div class="code-box">
+          <div class="code-box-head"><span>01_group_manager_bot.mjs</span><button class="btn btn-ghost sm" type="button" data-copy=""><img class="ic-img" src="../assets/icons/copy.svg" alt="" aria-hidden="true"><span>Copy</span></button></div>
+          <pre><code data-lang="python">import { BotClient } from "rubixo.js";, Router, filters
+from rubixo.utils import is_rubika_link
+
+bot = BotClient(token="YOUR_BOT_TOKEN")
+mod = Router("moderation")
+
+@mod.on_update(filters.text)
+async def guard(client, update):
+    if is_rubika_link(update.new_message.text or ""):
+        await client.delete_message(update.chat_id, update.new_message.message_id)
+
+bot.include_router(mod)
+bot.run()</code></pre>
+        </div>
+      </article>
+
+      <article class="ex-card reveal" data-cat="fsm" data-searchable="shop store fsm sqlite keyboard picker calendar">
+        <div class="ex-head">
+          <span class="lang-pill">demobot/02</span>
+          <h3>Interactive Shop + SQLite FSM</h3>
+          <p>Multi-step checkout using <code>FSMContext</code> and <code>ButtonBuilder</code> pickers.</p>
+        </div>
+        <div class="code-box">
+          <div class="code-box-head"><span>02_interactive_shop_fsm_bot.mjs</span><button class="btn btn-ghost sm" type="button" data-copy=""><img class="ic-img" src="../assets/icons/copy.svg" alt="" aria-hidden="true"><span>Copy</span></button></div>
+          <pre><code data-lang="python">from rubixo.bot import Keyboard, ButtonBuilder
+from rubixo.fsm import FSMContext, State, StatesGroup, SQLiteStorage
+
+storage = SQLiteStorage("shop_orders.sqlite3")
+
+class OrderFlow(StatesGroup):
+    choosing_product = State()
+    choosing_quantity = State()
+
+kb = Keyboard().row(
+    ButtonBuilder.string_picker("plan", "Select Plan", ["Pro", "Team"]),
+    ButtonBuilder.number_picker("qty", "Quantity", 1, 20),
+).build()</code></pre>
+        </div>
+      </article>
+
+      <article class="ex-card reveal" data-cat="bot" data-searchable="support ticket ask conversation poll messagebuilder">
+        <div class="ex-head">
+          <span class="lang-pill">demobot/03</span>
+          <h3>Support Ticket &amp; Poll Bot</h3>
+          <p>One-line <code>bot.ask()</code> prompts, <code>MessageBuilder</code>, and native polls.</p>
+        </div>
+        <div class="code-box">
+          <div class="code-box-head"><span>03_support_ask_poll_bot.mjs</span><button class="btn btn-ghost sm" type="button" data-copy=""><img class="ic-img" src="../assets/icons/copy.svg" alt="" aria-hidden="true"><span>Copy</span></button></div>
+          <pre><code data-lang="python">@bot.on_update(filters.command("ticket"))
+async def open_ticket(client, update):
+    name = await client.ask(update.chat_id, "Your name?", timeout=60)
+    issue = await client.ask(update.chat_id, "Describe issue:", timeout=120)
+    await update.reply(f"Ticket created for {name.new_message.text}: {issue.new_message.text}")</code></pre>
+        </div>
+      </article>
+
+      <article class="ex-card reveal" data-cat="ops" data-searchable="media file downloader resume progress">
+        <div class="ex-head">
+          <span class="lang-pill">demobot/04</span>
+          <h3>Resumable Media Downloader</h3>
+          <p>Pooled HTTP <code>download_file(resume=True)</code> with progress callbacks.</p>
+        </div>
+        <div class="code-box">
+          <div class="code-box-head"><span>04_media_downloader_bot.mjs</span><button class="btn btn-ghost sm" type="button" data-copy=""><img class="ic-img" src="../assets/icons/copy.svg" alt="" aria-hidden="true"><span>Copy</span></button></div>
+          <pre><code data-lang="python">@bot.on_update(filters.file)
+async def on_file(client, update):
+    f = update.new_message.file
+    saved = await client.download_file(f.file_id, f"downloads/{f.file_name}", resume=True)
+    await update.reply(f"Downloaded {saved.name}")</code></pre>
+        </div>
+      </article>
+
+      <article class="ex-card reveal" data-cat="rubino" data-searchable="rubika userbot rubino stringsession profile">
+        <div class="ex-head">
+          <span class="lang-pill">demobot/05</span>
+          <h3>Rubika Userbot &amp; Rubino</h3>
+          <p>Run userbot commands and Rubino queries with portable <code>StringSession</code>.</p>
+        </div>
+        <div class="code-box">
+          <div class="code-box-head"><span>05_rubika_userbot_and_rubino.mjs</span><button class="btn btn-ghost sm" type="button" data-copy=""><img class="ic-img" src="../assets/icons/copy.svg" alt="" aria-hidden="true"><span>Copy</span></button></div>
+          <pre><code data-lang="python">import { AccountClient } from "rubixo.js";, filters
+
+client = Client(name="rubixo_userbot")
+
+@client.on_message_updates(filters.text)
+async def cmd(update):
+    if update.raw_text == ".rubino":
+        profile = await client.rubino.get_my_profile_info()
+        await update.reply(f"Rubino: {profile}")
+
+client.run()</code></pre>
+        </div>
+      </article>
+
+      <article class="ex-card reveal" data-cat="ops" data-searchable="webhook aiohttp health metrics production">
+        <div class="ex-head">
+          <span class="lang-pill">demobot/06</span>
+          <h3>Webhook + /health &amp; /metrics</h3>
+          <p>Production <code>aiohttp</code> webhook server with built-in JSON observability.</p>
+        </div>
+        <div class="code-box">
+          <div class="code-box-head"><span>06_cloudflare_worker_metrics_bot.mjs</span><button class="btn btn-ghost sm" type="button" data-copy=""><img class="ic-img" src="../assets/icons/copy.svg" alt="" aria-hidden="true"><span>Copy</span></button></div>
+          <pre><code data-lang="python">from aiohttp import web
+import { BotClient } from "rubixo.js";
+
+bot = BotClient(token="YOUR_BOT_TOKEN", use_webhook=True)
+app = web.Application()
+app.router.add_post("/webhook", bot.handle_webhook)
+app.router.add_get("/health", lambda r: web.json_response(bot.health()))
+app.router.add_get("/metrics", lambda r: web.json_response(bot.metrics.snapshot()))</code></pre>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="brand">
+        <img src="../assets/icon-128.png" alt="Rubixo">
+        <span>Rubixo v1.0</span>
+      </div>
+      <div class="footer-links">
+        <a href="../">Overview</a>
+        <a href="../docs/">Docs</a>
+        <a href="../examples/">Examples</a>
+        <a href="../modules/">Modules</a>
+        <a href="https://github.com/TernuxPJ/Rubixo.js/tree/main/demobot" target="_blank" rel="noopener">Demo Bots</a>
+        <a href="https://github.com/TernuxPJ/Rubixo.js" target="_blank" rel="noopener">GitHub</a>
+      </div>
+      <div>Built by Muvixo · LGPLv3 License</div>
+    </div>
+  </footer>
+
+  <script src="../js/highlight.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/workbench.js"></script>
+</body>
+</html>

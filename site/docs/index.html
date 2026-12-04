@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Docs — Rubixo v1.0 JavaScript &amp; TypeScript SDK</title>
+  <meta name="description" content="Complete documentation for Rubixo v1.0: Bot API v3, Keypads, FSM, Routers, Scheduler, Downloads, and Offline Testing.">
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/icon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
+  <meta property="og:image" content="../assets/icon-512.png">
+  <link rel="preload" href="../fonts/Geist-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="../fonts/Geist-SemiBold.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="../fonts/Geist-Bold.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="../fonts/GeistMono-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="../css/fonts.css">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+</head>
+<body>
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <div class="nav-wrap">
+    <header class="nav-pill">
+      <a class="brand" href="../">
+        <img src="../assets/icon-128.png" alt="Rubixo icon">
+        <span>Rubixo.js</span>
+        <span class="brand-tag">v1.0</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../">Overview</a>
+        <a href="../docs/" class="active">Docs</a>
+        <a href="../examples/">Examples</a>
+        <a href="../modules/">Modules</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-secondary sm" href="https://github.com/TernuxPJ/Rubixo.js" target="_blank" rel="noopener"><img class="ic-img" src="../assets/icons/github.svg" alt="" aria-hidden="true"><span>GitHub</span></a>
+        <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
+          <img class="ic-img" src="../assets/icons/menu.svg" alt="" aria-hidden="true">
+        </button>
+      </div>
+    </header>
+    <nav class="mobile-drawer" aria-label="Mobile">
+      <a href="../">Overview</a>
+      <a href="../docs/" class="active">Docs</a>
+      <a href="../examples/">Examples</a>
+      <a href="../modules/">Modules</a>
+    </nav>
+  </div>
+
+  <main>
+
+  <section class="page-head">
+    <div class="container">
+      <div class="section-kicker">Documentation</div>
+      <h1>Rubixo v1.0 Developer Guide</h1>
+      <p>Complete centered guide for installation, Bot API v3, Scheduler, Keypads, FSM, nested Routers, resumable downloads, and offline testing.</p>
+    </div>
+  </section>
+
+  <div class="container">
+    <nav class="docs-nav-pills" aria-label="Documentation sections">
+      <a href="#installation" class="active">Installation</a>
+      <a href="#bot-api">Bot API &amp; Keypads</a>
+      <a href="#fsm">FSM Storage</a>
+      <a href="#router-ask">Router &amp; ask()</a>
+      <a href="#scheduler">Scheduler &amp; CLI</a>
+      <a href="#downloads">Resume Downloads</a>
+      <a href="#testing">Offline Testing</a>
+    </nav>
+
+    <div class="docs-stack">
+      <section id="installation" class="doc-section reveal">
+        <h2>Installation</h2>
+        <p>Rubixo requires <strong>Node.js 18+ &amp; CF Workers</strong> and installs directly from GitHub with zero extra configuration.</p>
+        <div class="code-box">
+          <div class="code-box-head"><span>terminal</span><button class="btn btn-ghost sm" type="button" data-copy=""><img class="ic-img" src="../assets/icons/copy.svg" alt="" aria-hidden="true"><span>Copy</span></button></div>
+          <pre><code data-lang="bash">pip install -U git+https://github.com/TernuxPJ/Rubixo.js.git</code></pre>
+        </div>
+      </section>
+
+      <section id="bot-api" class="doc-section reveal">
+        <h2>Bot API v3 &amp; Fluent Keypads</h2>
+        <p>Build any of the 21 documented Rubika Bot API button types using <code>Keyboard</code>, <code>ButtonBuilder</code>, and <code>MessageBuilder</code>.</p>
+        <div class="code-box">
+          <div class="code-box-head"><span>keypads.py</span><button class="btn btn-ghost sm" type="button" data-copy=""><img class="ic-img" src="../assets/icons/copy.svg" alt="" aria-hidden="true"><span>Copy</span></button></div>
+          <pre><code data-lang="python">import { BotClient } from "rubixo.js";, Keyboard, ButtonBuilder, MessageBuilder, filters
+
+bot = BotClient(token="YOUR_BOT_TOKEN")
+
+@bot.on_update(filters.command("start"))
+async def on_start(client, update):
+    kb = (
+        Keyboard()
+        .row(ButtonBuilder.simple("order", "New Order"), ButtonBuilder.calendar("date", "Pick Date"))
+        .row(ButtonBuilder.link("docs", "Rubixo Docs", "https://ternuxpj.github.io/Rubixo.js/"))
+        .build()
+    )
+    await MessageBuilder().bold("Welcome!").line().text("Choose an action:").inline_keypad(kb).send(client, update.chat_id)
+
+bot.run()</code></pre>
+        </div>
+      </section>
+
+      <section id="fsm" class="doc-section reveal">
+        <h2>Finite State Machine (FSM)</h2>
+        <p>Manage multi-step conversations with <code>FSMContext</code> backed by <code>MemoryStorage</code>, <code>TTLMemoryStorage</code>, <code>JSONFileStorage</code>, or concurrent WAL <code>SQLiteStorage</code>.</p>
+        <div class="code-box">
+          <div class="code-box-head"><span>fsm_flow.py</span><button class="btn btn-ghost sm" type="button" data-copy=""><img class="ic-img" src="../assets/icons/copy.svg" alt="" aria-hidden="true"><span>Copy</span></button></div>
+          <pre><code data-lang="python">from rubixo.fsm import FSMContext, State, StatesGroup, SQLiteStorage
+
+storage = SQLiteStorage("bot_states.sqlite3")
+
+class Checkout(StatesGroup):
+    product = State()
+    quantity = State()
+
+ctx = FSMContext(storage, chat_id="u0_chat", user_id="u0_user")
+await ctx.set_state(Checkout.product)
+await ctx.update_data(product="Pro Plan", quantity=2)</code></pre>
+        </div>
+      </section>
+
+      <section id="router-ask" class="doc-section reveal">
+        <h2>Nested Routers, ask() &amp; on_error</h2>
+        <p>Organize handlers into reusable <code>Router</code> modules, await user replies inline with <code>bot.ask()</code>, and register global error handlers.</p>
+        <div class="code-box">
+          <div class="code-box-head"><span>router_ask.py</span><button class="btn btn-ghost sm" type="button" data-copy=""><img class="ic-img" src="../assets/icons/copy.svg" alt="" aria-hidden="true"><span>Copy</span></button></div>
+          <pre><code data-lang="python">import { BotClient } from "rubixo.js";, Router, filters
+
+bot = BotClient(token="YOUR_BOT_TOKEN")
+support = Router("support")
+
+@bot.on_error()
+async def log_error(client, update, exc):
+    print("Unhandled error:", exc)
+
+@support.on_update(filters.command("ask"))
+async def ask_name(client, update):
+    reply = await client.ask(update.chat_id, "Enter your name:", timeout=60)
+    await update.reply(f"Nice to meet you, {reply.new_message.text}!")
+
+bot.include_router(support)</code></pre>
+        </div>
+      </section>
+
+      <section id="scheduler" class="doc-section reveal">
+        <h2>Built-in Scheduler &amp; CLI</h2>
+        <p>Run recurring async tasks with <code>Scheduler</code> and bootstrap new Rubika bot projects via <code>npx rubixo new my-bot --worker</code>.</p>
+        <div class="code-box">
+          <div class="code-box-head"><span>scheduler_demo.py</span><button class="btn btn-ghost sm" type="button" data-copy=""><img class="ic-img" src="../assets/icons/copy.svg" alt="" aria-hidden="true"><span>Copy</span></button></div>
+          <pre><code data-lang="python">from rubixo import Scheduler
+
+scheduler = Scheduler()
+
+@scheduler.every(minutes=15)
+async def ping_admins():
+    print("Periodic Rubika task running!")</code></pre>
+        </div>
+      </section>
+
+      <section id="downloads" class="doc-section reveal">
+        <h2>Pooled Resumable Downloads &amp; Metrics</h2>
+        <p>Download Bot API files over the shared HTTP session with automatic HTTP <code>Range</code> resume, and inspect live metrics via <code>bot.health()</code>.</p>
+        <div class="code-box">
+          <div class="code-box-head"><span>download_resume.py</span><button class="btn btn-ghost sm" type="button" data-copy=""><img class="ic-img" src="../assets/icons/copy.svg" alt="" aria-hidden="true"><span>Copy</span></button></div>
+          <pre><code data-lang="python">saved = await bot.download_file(file_id="FILE_ID", destination="downloads/video.mp4", resume=True)
+print("Saved:", saved, "| Health:", bot.health())</code></pre>
+        </div>
+      </section>
+
+      <section id="testing" class="doc-section reveal">
+        <h2>Offline Testing Kit</h2>
+        <p>Unit-test handlers and routers with zero token and zero network using <code>FakeBot</code> and <code>make_message()</code>.</p>
+        <div class="code-box">
+          <div class="code-box-head"><span>test_handler.py</span><button class="btn btn-ghost sm" type="button" data-copy=""><img class="ic-img" src="../assets/icons/copy.svg" alt="" aria-hidden="true"><span>Copy</span></button></div>
+          <pre><code data-lang="python">from rubixo.testing import FakeBot, make_message
+
+fake = FakeBot()
+upd = make_message("/start", chat_id="c1", sender_id="u1", bot=fake)
+await fake.send_message(upd.chat_id, "OK")
+assert fake.calls[0].method == "send_message"</code></pre>
+        </div>
+        <div class="callout tip"><strong>Demo Bots:</strong> Browse all 7 complete runnable bots in the <a href="../examples/">Examples gallery</a> or in <code>demobot/</code> on GitHub.</div>
+      </section>
+    </div>
+  </div>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="brand">
+        <img src="../assets/icon-128.png" alt="Rubixo">
+        <span>Rubixo v1.0</span>
+      </div>
+      <div class="footer-links">
+        <a href="../">Overview</a>
+        <a href="../docs/">Docs</a>
+        <a href="../examples/">Examples</a>
+        <a href="../modules/">Modules</a>
+        <a href="https://github.com/TernuxPJ/Rubixo.js/tree/main/demobot" target="_blank" rel="noopener">Demo Bots</a>
+        <a href="https://github.com/TernuxPJ/Rubixo.js" target="_blank" rel="noopener">GitHub</a>
+      </div>
+      <div>Built by Muvixo · LGPLv3 License</div>
+    </div>
+  </footer>
+
+  <script src="../js/highlight.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/workbench.js"></script>
+</body>
+</html>

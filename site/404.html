@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page Not Found — Rubixo</title>
+  <link rel="icon" href="./favicon.ico" sizes="any">
+  <link rel="stylesheet" href="./css/fonts.css">
+  <link rel="stylesheet" href="./css/tokens.css">
+  <script>
+    (function () {
+      var p = window.location.pathname;
+      if (/\.html$/i.test(p)) {
+        var target = p.replace(/\/index\.html$/i, '/').replace(/\.html$/i, '/');
+        window.location.replace(target + window.location.search + window.location.hash);
+      }
+    })();
+  </script>
+  <style>
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: var(--bg); color: var(--text); font-family: var(--font-sans); }
+    .box { text-align: center; padding: 36px; background: var(--panel); border: 1px solid var(--line); border-radius: 20px; max-width: 420px; }
+    .box img { width: 56px; height: 56px; border-radius: 14px; margin-bottom: 14px; }
+    h1 { margin: 0 0 8px; font-size: 40px; color: var(--blue); }
+    p { margin: 0 0 22px; color: var(--text-2); font-size: 15px; }
+    a { display: inline-block; padding: 10px 20px; border-radius: 10px; background: var(--blue); color: #fff; text-decoration: none; font-weight: 600; font-size: 14px; }
+    a:hover { background: var(--blue-hover); }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <img src="./assets/icon-128.png" alt="Rubixo">
+    <h1>404</h1>
+    <p>This page doesn't exist. Head back to the Rubixo documentation portal.</p>
+    <a href="./">Back to Overview</a>
+  </div>
+</body>
+</html>

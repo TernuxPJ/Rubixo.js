@@ -1,0 +1,83 @@
+{
+  "name": "rubixo.js",
+  "version": "1.0.0",
+  "description": "Complete zero-dependency JavaScript & TypeScript SDK for Rubika, Official Bot API v3, Rubino, and Cloudflare Workers.",
+  "type": "module",
+  "main": "./src/index.js",
+  "types": "./types/index.d.ts",
+  "bin": {
+    "rubixo": "./bin/rubixo.mjs"
+  },
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "import": "./src/index.js"
+    },
+    "./cloudflare": {
+      "types": "./types/index.d.ts",
+      "import": "./src/cloudflare.js"
+    },
+    "./fsm": {
+      "types": "./types/index.d.ts",
+      "import": "./src/fsm.js"
+    },
+    "./account": {
+      "types": "./types/index.d.ts",
+      "import": "./src/account.js"
+    },
+    "./rubino": {
+      "types": "./types/index.d.ts",
+      "import": "./src/rubino.js"
+    },
+    "./crypto": {
+      "types": "./types/index.d.ts",
+      "import": "./src/crypto.js"
+    },
+    "./scheduler": {
+      "types": "./types/index.d.ts",
+      "import": "./src/scheduler.js"
+    },
+    "./testing": {
+      "types": "./types/index.d.ts",
+      "import": "./src/testing.js"
+    },
+    "./proxy": {
+      "types": "./types/index.d.ts",
+      "import": "./src/proxy.js"
+    }
+  },
+  "files": [
+    "src/",
+    "bin/",
+    "types/",
+    "icon.png",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "check": "node --check src/*.js bin/*.mjs examples/*.mjs examples/cloudflare-worker/worker.js demobot/*.mjs test/*.test.mjs"
+  },
+  "keywords": [
+    "rubika",
+    "rubixo",
+    "rubika-bot",
+    "rubino",
+    "bot-api-v3",
+    "cloudflare-workers",
+    "nodejs",
+    "fsm",
+    "webhook",
+    "edge"
+  ],
+  "author": "Muvixo <oryvex_official@proton.me>",
+  "license": "LGPL-3.0-or-later",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/TernuxPJ/Rubixo.js.git"
+  },
+  "homepage": "https://ternuxpj.github.io/Rubixo.js/"
+}

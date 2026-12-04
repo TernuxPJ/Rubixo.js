@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Modules — Rubixo v1.0 JavaScript &amp; TypeScript SDK</title>
+  <meta name="description" content="Architecture reference for all 10 core Rubixo v1.0 namespaces.">
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/icon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
+  <meta property="og:image" content="../assets/icon-512.png">
+  <link rel="preload" href="../fonts/Geist-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="../fonts/Geist-SemiBold.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="../fonts/Geist-Bold.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="../fonts/GeistMono-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="../css/fonts.css">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+</head>
+<body>
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <div class="nav-wrap">
+    <header class="nav-pill">
+      <a class="brand" href="../">
+        <img src="../assets/icon-128.png" alt="Rubixo icon">
+        <span>Rubixo.js</span>
+        <span class="brand-tag">v1.0</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../">Overview</a>
+        <a href="../docs/">Docs</a>
+        <a href="../examples/">Examples</a>
+        <a href="../modules/" class="active">Modules</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-secondary sm" href="https://github.com/TernuxPJ/Rubixo.js" target="_blank" rel="noopener"><img class="ic-img" src="../assets/icons/github.svg" alt="" aria-hidden="true"><span>GitHub</span></a>
+        <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
+          <img class="ic-img" src="../assets/icons/menu.svg" alt="" aria-hidden="true">
+        </button>
+      </div>
+    </header>
+    <nav class="mobile-drawer" aria-label="Mobile">
+      <a href="../">Overview</a>
+      <a href="../docs/">Docs</a>
+      <a href="../examples/">Examples</a>
+      <a href="../modules/" class="active">Modules</a>
+    </nav>
+  </div>
+
+  <main>
+
+  <section class="page-head">
+    <div class="container">
+      <div class="section-kicker">Package Reference</div>
+      <h1>Core Modules in Rubixo v1.0</h1>
+      <p>Explore all 10 modular namespaces spanning Rubika User Client, Official Bot API v3, Rubino, FSM, Observability, and Testing.</p>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="toolbar">
+      <div class="pill-group">
+        <button type="button" class="pill-btn active" data-cat="all">All (10)</button>
+        <button type="button" class="pill-btn" data-cat="clients">Clients</button>
+        <button type="button" class="pill-btn" data-cat="bot">Bot Framework</button>
+        <button type="button" class="pill-btn" data-cat="infra">Infra &amp; Ops</button>
+      </div>
+      <input id="filter-search" class="search-input" type="search" placeholder="Filter modules (e.g. scheduler, fsm, router, testing)...">
+    </div>
+
+    <div class="modules-grid">
+      <article class="mod-card reveal" data-cat="clients" data-searchable="rubixo.client Client async sync rubika">
+        <div class="mod-head">
+          <span class="lang-pill">Client</span>
+          <h3><code>rubixo.client</code></h3>
+          <p>Primary Async &amp; Sync Rubika User Client with full chat, channel, group, and voice chat APIs.</p>
+        </div>
+        <div class="code-box"><pre><code data-lang="python">import { AccountClient } from "rubixo.js";</code></pre></div>
+      </article>
+
+      <article class="mod-card reveal" data-cat="infra" data-searchable="rubixo.scheduler Scheduler every once jobs cron">
+        <div class="mod-head">
+          <span class="lang-pill">Scheduler</span>
+          <h3><code>rubixo.scheduler</code></h3>
+          <p>Built-in async task <code>Scheduler</code> for recurring <code>.every()</code> and delayed <code>.once()</code> bot jobs.</p>
+        </div>
+        <div class="code-box"><pre><code data-lang="python">from rubixo import Scheduler</code></pre></div>
+      </article>
+
+      <article class="mod-card reveal" data-cat="bot" data-searchable="rubixo.bot BotClient webhook polling ask download_file">
+        <div class="mod-head">
+          <span class="lang-pill">Bot API</span>
+          <h3><code>rubixo.bot</code></h3>
+          <p>Official Rubika Bot API v3 client with <code>ask()</code>, <code>on_error()</code>, <code>iter_updates()</code>, and resumable downloads.</p>
+        </div>
+        <div class="code-box"><pre><code data-lang="python">import { BotClient } from "rubixo.js";</code></pre></div>
+      </article>
+
+      <article class="mod-card reveal" data-cat="bot" data-searchable="rubixo.bot.builders Keyboard ButtonBuilder MessageBuilder">
+        <div class="mod-head">
+          <span class="lang-pill">Builders</span>
+          <h3><code>rubixo.bot.builders</code></h3>
+          <p>Fluent <code>Keyboard</code>, <code>ButtonBuilder</code> (all 21 button types), <code>MessageBuilder</code>, and Markdown helpers.</p>
+        </div>
+        <div class="code-box"><pre><code data-lang="python">from rubixo.bot import Keyboard, ButtonBuilder, MessageBuilder</code></pre></div>
+      </article>
+
+      <article class="mod-card reveal" data-cat="bot" data-searchable="rubixo.bot.router Router nested middleware">
+        <div class="mod-head">
+          <span class="lang-pill">Routing</span>
+          <h3><code>rubixo.bot.router</code></h3>
+          <p>Modular nested <code>Router</code> for organizing handlers, middlewares, and error hooks across files.</p>
+        </div>
+        <div class="code-box"><pre><code data-lang="python">from rubixo.bot import Router</code></pre></div>
+      </article>
+
+      <article class="mod-card reveal" data-cat="bot" data-searchable="rubixo.fsm FSMContext State StatesGroup SQLiteStorage">
+        <div class="mod-head">
+          <span class="lang-pill">FSM</span>
+          <h3><code>rubixo.fsm</code></h3>
+          <p>Declarative <code>StatesGroup</code> + <code>FSMContext</code> with Memory, TTL, JSON, and WAL SQLite backends.</p>
+        </div>
+        <div class="code-box"><pre><code data-lang="python">from rubixo.fsm import FSMContext, State, StatesGroup, SQLiteStorage</code></pre></div>
+      </article>
+
+      <article class="mod-card reveal" data-cat="clients" data-searchable="rubixo.rubino profile posts feed">
+        <div class="mod-head">
+          <span class="lang-pill">Rubino</span>
+          <h3><code>rubixo.rubino</code></h3>
+          <p>Dedicated wrapper for Rubino profiles, feeds, posts, comments, and media endpoints.</p>
+        </div>
+        <div class="code-box"><pre><code data-lang="python">profile = await client.rubino.get_my_profile_info()</code></pre></div>
+      </article>
+
+      <article class="mod-card reveal" data-cat="infra" data-searchable="rubixo.sessions SQLiteSession StringSession">
+        <div class="mod-head">
+          <span class="lang-pill">Sessions</span>
+          <h3><code>rubixo.sessions</code></h3>
+          <p>Local SQLite and portable base64 <code>StringSession</code> backends for cloud deployments.</p>
+        </div>
+        <div class="code-box"><pre><code data-lang="python">from rubixo.sessions import SQLiteSession, StringSession</code></pre></div>
+      </article>
+
+      <article class="mod-card reveal" data-cat="infra" data-searchable="rubixo.metrics rubixo.health observability">
+        <div class="mod-head">
+          <span class="lang-pill">Ops</span>
+          <h3><code>rubixo.metrics</code> &amp; <code>health</code></h3>
+          <p>In-process update/request counters, latency tracking, and JSON <code>health_snapshot()</code>.</p>
+        </div>
+        <div class="code-box"><pre><code data-lang="python">from rubixo import MetricsRegistry, health_snapshot</code></pre></div>
+      </article>
+
+      <article class="mod-card reveal" data-cat="infra" data-searchable="rubixo.testing FakeBot make_message unit tests">
+        <div class="mod-head">
+          <span class="lang-pill">Testing</span>
+          <h3><code>rubixo.testing</code></h3>
+          <p>Zero-network <code>FakeBot</code> and <code>make_message()</code> harness for fast offline unit tests.</p>
+        </div>
+        <div class="code-box"><pre><code data-lang="python">from rubixo.testing import FakeBot, make_message</code></pre></div>
+      </article>
+    </div>
+  </div>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="brand">
+        <img src="../assets/icon-128.png" alt="Rubixo">
+        <span>Rubixo v1.0</span>
+      </div>
+      <div class="footer-links">
+        <a href="../">Overview</a>
+        <a href="../docs/">Docs</a>
+        <a href="../examples/">Examples</a>
+        <a href="../modules/">Modules</a>
+        <a href="https://github.com/TernuxPJ/Rubixo.js/tree/main/demobot" target="_blank" rel="noopener">Demo Bots</a>
+        <a href="https://github.com/TernuxPJ/Rubixo.js" target="_blank" rel="noopener">GitHub</a>
+      </div>
+      <div>Built by Muvixo · LGPLv3 License</div>
+    </div>
+  </footer>
+
+  <script src="../js/highlight.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/workbench.js"></script>
+</body>
+</html>

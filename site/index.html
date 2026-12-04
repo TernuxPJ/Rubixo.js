@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rubixo v1.0 — Async & Sync JavaScript &amp; TypeScript SDK for Rubika, Bot API v3 & Rubino</title>
+  <meta name="description" content="Modern Async and Sync JavaScript &amp; TypeScript SDK for Rubika User Clients, Official Bot API v3, FSM, Keypads, and Rubino.">
+  <link rel="icon" href="./favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/icon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png">
+  <meta property="og:image" content="./assets/icon-512.png">
+  <link rel="preload" href="./fonts/Geist-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="./fonts/Geist-SemiBold.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="./fonts/Geist-Bold.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="./fonts/GeistMono-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="./css/fonts.css">
+  <link rel="stylesheet" href="./css/tokens.css">
+  <link rel="stylesheet" href="./css/layout.css">
+  <link rel="stylesheet" href="./css/components.css">
+</head>
+<body>
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <div class="nav-wrap">
+    <header class="nav-pill">
+      <a class="brand" href="./">
+        <img src="./assets/icon-128.png" alt="Rubixo icon">
+        <span>Rubixo.js</span>
+        <span class="brand-tag">v1.0</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="./" class="active">Overview</a>
+        <a href="./docs/">Docs</a>
+        <a href="./examples/">Examples</a>
+        <a href="./modules/">Modules</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-secondary sm" href="https://github.com/TernuxPJ/Rubixo.js" target="_blank" rel="noopener"><img class="ic-img" src="./assets/icons/github.svg" alt="" aria-hidden="true"><span>GitHub</span></a>
+        <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
+          <img class="ic-img" src="./assets/icons/menu.svg" alt="" aria-hidden="true">
+        </button>
+      </div>
+    </header>
+    <nav class="mobile-drawer" aria-label="Mobile">
+      <a href="./" class="active">Overview</a>
+      <a href="./docs/">Docs</a>
+      <a href="./examples/">Examples</a>
+      <a href="./modules/">Modules</a>
+    </nav>
+  </div>
+
+  <main>
+
+  <section class="hero">
+    <div class="container">
+      <div class="hero-badge">
+        <span class="dot"></span>
+        <span>v1.0 · Pure Rubika, Bot API v3 &amp; Rubino SDK</span>
+      </div>
+      <h1>Build Rubika bots &amp; clients <span class="accent">at full speed.</span></h1>
+      <p class="hero-sub">
+        Rubixo is an all-in-one Zero-Dependency Node.js &amp; Cloudflare Workers framework for Rubika User Accounts, Official Bot API v3, Scheduler, Rubino, FSM, fluent Keypads, and production webhooks.
+      </p>
+
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="./docs/"><img class="ic-img" src="./assets/icons/docs.svg" alt="" aria-hidden="true"><span>Read the Docs</span></a>
+        <a class="btn btn-secondary" href="./examples/"><img class="ic-img" src="./assets/icons/code.svg" alt="" aria-hidden="true"><span>Browse Examples</span></a>
+        <a class="btn btn-ghost" href="https://github.com/TernuxPJ/Rubixo.js/tree/main/demobot" target="_blank" rel="noopener"><img class="ic-img" src="./assets/icons/bot.svg" alt="" aria-hidden="true"><span>7 Demo Bots</span></a>
+      </div>
+
+      <div class="install-bar">
+        <span class="prompt">$</span>
+        <span class="cmd"><span class="kw">pip</span> install <span class="flag">-U</span> <span class="url">git+https://github.com/TernuxPJ/Rubixo.js.git</span></span>
+        <button class="btn btn-ghost sm" type="button" data-copy="pip install -U git+https://github.com/TernuxPJ/Rubixo.js.git"><img class="ic-img" src="./assets/icons/copy.svg" alt="" aria-hidden="true"><span>Copy</span></button>
+      </div>
+
+      <div class="workbench reveal in">
+        <div class="wb-topbar">
+          <div class="wb-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div id="wb-title" class="wb-title">demobot/02_interactive_shop_fsm_bot.mjs</div>
+          <button id="wb-copy" class="btn btn-ghost sm" type="button" data-copy=""><img class="ic-img" src="./assets/icons/copy.svg" alt="" aria-hidden="true"><span>Copy Code</span></button>
+        </div>
+        <div class="wb-body">
+          <aside class="wb-tree" aria-label="Code examples">
+            <div class="wb-tree-label">Workspace (8)</div>
+            <button type="button" class="wb-file active" data-file="bot_fsm.py"><img class="ic-img" src="./assets/icons/file-py.svg" alt="" aria-hidden="true"><span>bot_fsm.py</span></button>
+            <button type="button" class="wb-file" data-file="router_ask.py"><img class="ic-img" src="./assets/icons/file-py.svg" alt="" aria-hidden="true"><span>router_ask.py</span></button>
+            <button type="button" class="wb-file" data-file="group_mod.py"><img class="ic-img" src="./assets/icons/file-py.svg" alt="" aria-hidden="true"><span>group_mod.py</span></button>
+            <button type="button" class="wb-file" data-file="scheduler.py"><img class="ic-img" src="./assets/icons/file-py.svg" alt="" aria-hidden="true"><span>scheduler.py</span></button>
+            <button type="button" class="wb-file" data-file="downloader.py"><img class="ic-img" src="./assets/icons/file-py.svg" alt="" aria-hidden="true"><span>downloader.py</span></button>
+            <button type="button" class="wb-file" data-file="userbot.py"><img class="ic-img" src="./assets/icons/file-py.svg" alt="" aria-hidden="true"><span>userbot.py</span></button>
+            <button type="button" class="wb-file" data-file="rubino.py"><img class="ic-img" src="./assets/icons/file-py.svg" alt="" aria-hidden="true"><span>rubino.py</span></button>
+            <button type="button" class="wb-file" data-file="testing.py"><img class="ic-img" src="./assets/icons/file-py.svg" alt="" aria-hidden="true"><span>testing.py</span></button>
+          </aside>
+          <div class="wb-editor">
+            <pre><code id="wb-code"></code></pre>
+            <div class="wb-status">
+              <div class="wb-status-left">
+                <span><b>●</b> UTF-8 · LF</span>
+                <span id="wb-meta">Bot API v3 · FSM + Keypads</span>
+              </div>
+              <span class="lang-pill">Node.js 18+ &amp; CF Workers</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="section-kicker">Architecture</div>
+        <h2 class="section-title">Everything you need in one cohesive SDK</h2>
+        <p class="section-desc">Built exclusively for Rubika, Official Bot API v3, Rubino, and Voice Chat with zero boilerplate.</p>
+      </div>
+
+      <div class="bento-grid">
+        <article class="bento-card span-6 reveal">
+          <div class="card-icon">
+            <img src="./assets/icons/bolt.svg" alt="" aria-hidden="true">
+          </div>
+          <h3>Rubika Client + Bot + Rubino</h3>
+          <p>One unified Async &amp; Sync SDK covering Rubika User Accounts, Official Bot API v3, Rubino, and Voice Chat.</p>
+          <div class="chip-row">
+            <span class="chip blue">Client</span>
+            <span class="chip green">Scheduler</span>
+            <span class="chip amber">BotClient</span>
+            <span class="chip">Rubino</span>
+          </div>
+        </article>
+
+        <article class="bento-card span-6 reveal">
+          <div class="card-icon green">
+            <img src="./assets/icons/database.svg" alt="" aria-hidden="true">
+          </div>
+          <h3>FSM &amp; 4 Storage Backends</h3>
+          <p>Build multi-step checkout, registration, and support flows with <code>FSMContext</code> and concurrent-safe WAL SQLite persistence.</p>
+          <div class="chip-row">
+            <span class="chip green">SQLiteStorage</span>
+            <span class="chip blue">TTLMemory</span>
+            <span class="chip">JSONFile</span>
+            <span class="chip">Memory</span>
+          </div>
+        </article>
+
+        <article class="bento-card span-4 reveal">
+          <div class="card-icon amber">
+            <img src="./assets/icons/keypad.svg" alt="" aria-hidden="true">
+          </div>
+          <h3>21 Keypad Button Types</h3>
+          <p>Fluent <code>Keyboard().row(...)</code> and <code>ButtonBuilder</code> for Simple, Selection, Calendar, Pickers, Location, Payment, and Barcode buttons.</p>
+        </article>
+
+        <article class="bento-card span-4 reveal">
+          <div class="card-icon purple">
+            <img src="./assets/icons/router.svg" alt="" aria-hidden="true">
+          </div>
+          <h3>Routers, ask() &amp; on_error</h3>
+          <p>Split large bots into nested <code>Router</code> modules, prompt users with <code>await bot.ask()</code>, and trap uncaught errors globally.</p>
+        </article>
+
+        <article class="bento-card span-4 reveal">
+          <div class="card-icon">
+            <img src="./assets/icons/activity.svg" alt="" aria-hidden="true">
+          </div>
+          <h3>Metrics, Resume &amp; Testing</h3>
+          <p>Byte-range resumable <code>download_file()</code>, live <code>/health</code> &amp; <code>MetricsRegistry</code>, plus zero-network <code>FakeBot</code> testing.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="section-kicker">Quickstart</div>
+        <h2 class="section-title">From install to production in three steps</h2>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-card reveal">
+          <span class="step-num">01 · INSTALL</span>
+          <h3>Install Rubixo</h3>
+          <p>Install the latest v1.0 package directly from GitHub.</p>
+          <div class="code-box">
+            <pre><code data-lang="bash">pip install -U git+https://github.com/TernuxPJ/Rubixo.js.git</code></pre>
+          </div>
+        </div>
+
+        <div class="step-card reveal">
+          <span class="step-num">02 · BUILD</span>
+          <h3>Compose Keypads &amp; Routes</h3>
+          <p>Use <code>Keyboard</code>, <code>Router</code>, and <code>FSMContext</code> cleanly.</p>
+          <div class="code-box">
+            <pre><code data-lang="python">import { BotClient } from "rubixo.js";, Keyboard
+bot = BotClient(token="YOUR_TOKEN")</code></pre>
+          </div>
+        </div>
+
+        <div class="step-card reveal">
+          <span class="step-num">03 · SHIP</span>
+          <h3>Run Polling or Webhooks</h3>
+          <p>Deploy with <code>bot.run()</code> or <code>aiohttp</code> webhooks + <code>/health</code>.</p>
+          <div class="code-box">
+            <pre><code data-lang="python">@bot.on_update()
+async def handle(client, upd):
+    await upd.reply("Hello from Rubixo!")</code></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="brand">
+        <img src="./assets/icon-128.png" alt="Rubixo">
+        <span>Rubixo v1.0</span>
+      </div>
+      <div class="footer-links">
+        <a href="./">Overview</a>
+        <a href="./docs/">Docs</a>
+        <a href="./examples/">Examples</a>
+        <a href="./modules/">Modules</a>
+        <a href="https://github.com/TernuxPJ/Rubixo.js/tree/main/demobot" target="_blank" rel="noopener">Demo Bots</a>
+        <a href="https://github.com/TernuxPJ/Rubixo.js" target="_blank" rel="noopener">GitHub</a>
+      </div>
+      <div>Built by Muvixo · LGPLv3 License</div>
+    </div>
+  </footer>
+
+  <script src="./js/highlight.js"></script>
+  <script src="./js/main.js"></script>
+  <script src="./js/workbench.js"></script>
+</body>
+</html>
